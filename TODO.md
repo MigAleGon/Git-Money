@@ -171,6 +171,27 @@ Registrar tareas concretas, no listas de métodos del lenguaje. Estados: **lo re
 |---|---|---|---|
 | Pendiente de la primera práctica | — | Sin evaluar | — |
 
+## Propuesta nueva: objetivos de ahorro y acceso remoto (pendiente de priorizar)
+
+Idea registrada el 22 de noviembre de 2026. No sustituye las prioridades de multiusuario y Enable Banking ni supone autorización para publicar la aplicación en Internet.
+
+### Objetivos de ahorro personalizados
+
+- [ ] Definir el modelo: objetivo propio de cada usuario, nombre, importe meta, cantidad reservada, estado y fechas opcionales.
+- [ ] Permitir crear, consultar, editar y eliminar objetivos de ahorro.
+- [ ] Registrar aportaciones y retiradas de cada objetivo y decidir su relación con las cuentas y movimientos para no duplicar saldos.
+- [ ] Mostrar el progreso porcentual, el importe ahorrado y el restante, con estados de objetivo alcanzado.
+- [ ] Validar importes y propiedad de objetivos y aportaciones en PHP y PostgreSQL; probar aislamiento entre usuarios.
+- [ ] Diseñar y comprobar la interfaz de objetivos en pantallas móviles.
+
+### Acceso desde cualquier lugar
+
+- [ ] Evaluar alojamiento gratuito compatible con PHP, PostgreSQL, HTTPS, correo y las necesidades de privacidad y disponibilidad; revisar límites y costes antes de elegir proveedor.
+- [ ] Decidir expresamente si se mantiene el acceso privado mediante Tailscale o se habilita acceso público autenticado; revisar seguridad y despliegue antes de exponer datos financieros.
+- [ ] Si se aprueba el despliegue remoto, preparar configuración segura, copias de seguridad y pruebas de acceso desde móvil sin servidor local.
+
+La interfaz general ya se adaptó a móvil según las pruebas registradas; el nuevo módulo requiere sus propias pruebas.
+
 ## Ideas opcionales, sin prioridad comprometida
 
 - [ ] Modo oscuro.
