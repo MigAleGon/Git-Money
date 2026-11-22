@@ -20,3 +20,17 @@ permitir filtrar movimientos por fecha
 conectar con enable bank API
 
 añadir un apartado de IA hecha por mí
+
+OBJETIVOS DE AHORRO (idea propuesta, pendiente de priorizar)
+- Crear objetivos personalizados (videojuego, móvil u otras compras).
+- Definir la cantidad que se quiere ahorrar para cada objetivo.
+- Registrar aportaciones y retiradas sin duplicar el dinero contabilizado en las cuentas.
+- Consultar dinero ahorrado, cantidad restante y porcentaje de progreso.
+- Adaptar la pantalla de objetivos para su uso cómodo desde el móvil.
+
+ACCESO REMOTO Y HOSTING (idea propuesta)
+- Evaluar alojamiento gratuito compatible con PHP y PostgreSQL para acceder desde cualquier lugar sin depender del servidor local.
+- Comprobar límites, seguridad, HTTPS, privacidad y costes antes de elegir hosting.
+- Decidir si se mantiene el acceso privado con Tailscale o se habilita acceso público autenticado.
+
+Objetivo: que Git Money ayude tanto a controlar ingresos y gastos como a planificar compras y alcanzar metas de ahorro.
