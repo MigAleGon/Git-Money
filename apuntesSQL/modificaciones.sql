@@ -113,6 +113,10 @@ UPDATE usuario
 SET hashcontrasenia = '$2y$12$p6Ml7OLMpusN3mMf9hbIpeJ7.Y3/x9Uhz.BPT9z5YroLr3zgzhXNa'
 WHERE id = 3
 
+UPDATE token_recuperacion
+SET expira_en = CURRENT_TIMESTAMP - INTERVAL '30 minutes'
+WHERE id = 10
+
 /* GENERAR TOKEN NUEVO */
 
 WITH prueba AS (

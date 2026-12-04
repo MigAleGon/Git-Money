@@ -1,9 +1,9 @@
 <?php
 
-$host = "localhost";
+$host = getenv("GIT_MONEY_DB_HOST") ?: "localhost";
 $puerto = "5432";
 $baseDatos = "git_money_pruebas";
-$usuario = "postgres";
+$usuario = getenv("GIT_MONEY_DB_USER") ?: "postgres";
 
 // Conexión a PostgreSQL; la contraseña se recibe del entorno del proceso PHP.
 $dsn = "pgsql:host=$host;port=$puerto;dbname=$baseDatos";
