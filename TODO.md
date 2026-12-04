@@ -19,9 +19,27 @@ Git Money debe seguir siendo útil y funcional sin IA. No es necesario completar
 
 ## Punto de continuación
 
-- Desarrollo: completar la recuperación de contraseña de la prioridad 1; después, interfaz y verificación del flujo multiusuario. Las etapas marcadas del backend no implican que el flujo completo esté terminado.
+- Desarrollo: escuchar el evento `submit` del formulario de recuperación, enviar `token` y la nueva contraseña (`contrasenia`) a `php/restablecer-contrasenia.php` mediante POST JSON y probar el resultado en Docker.
 - Consolidación: primer ejercicio de explicación del recorrido de guardar un movimiento, todavía sin evaluar.
 - Intercalar las prácticas con el desarrollo, aproximadamente una sesión de cada cuatro. No hay un contador de sesiones registrado.
+
+## Entorno de desarrollo con Docker en CachyOS
+
+Verificaciones realizadas por el usuario el 4 de diciembre de 2026.
+
+- [x] Ejecutar `hello-world` con Docker y conectar Portainer al motor local.
+- [x] Comprobar sin errores la sintaxis de `php/restablecer-contrasenia.php` desde un stack de prueba.
+- [x] Servir Git Money con PHP y Apache en [localhost:8082](http://localhost:8082) desde el stack `git-money-web`, con el código montado desde la carpeta del proyecto.
+- [x] Ejecutar PostgreSQL 18 en el servicio `db` con un volumen persistente, cargar `SQL/esquema.sql` y comprobar las cinco tablas en `git_money_pruebas`.
+- [x] Construir `git-money-php:dev` con `pdo_pgsql` y comprobar desde el contenedor web que una consulta a través de `php/conexion.php` devuelve `git_money_pruebas`.
+- [x] Confirmar que los listados de cuentas, categorías y movimientos devuelven HTTP 401 sin sesión.
+- [x] Comprobar en una prueba aislada de JavaScript la lectura del token y el bloqueo del botón cuando falta o está vacío.
+
+- [ ] Verificar el flujo autenticado en el navegador.
+- [ ] Versionar el Dockerfile y la configuración de Compose.
+- [ ] Configurar Mailpit en Linux.
+- [ ] Importar la base de datos de Windows.
+- [ ] Comprobar el acceso privado mediante Tailscale.
 
 ## Prioridad 1: privacidad y núcleo multiusuario
 
@@ -53,7 +71,7 @@ Estimación histórica de planificación: 15–25 h para el bloque básico. No r
 - [x] Permitir el autorregistro únicamente desde la aplicación privada accesible por Tailscale.
 - [x] Crear de forma transaccional una cuenta financiera y categorías iniciales propias para cada usuario nuevo.
 - [x] Implementar el restablecimiento de contraseña mediante un token de un solo uso. Comprobado con una cuenta de prueba.
-- [ ] Configurar el envío del enlace de recuperación por correo y probar el flujo completo, incluida la caducidad del token. Comprobados el envío local desde PHP a Mailpit y el rechazo con HTTP 400 de un token caducado. Creado el formulario HTML de restablecimiento. Siguiente paso: leer `token` de la URL con JavaScript, avisar si falta y desactivar el botón. Quedan conectar el formulario al endpoint, configurar el envío real y probar el enlace de principio a fin.
+- [ ] Configurar el envío del enlace de recuperación por correo y probar el flujo completo, incluida la caducidad del token. Comprobados el envío local desde PHP a Mailpit y el rechazo con HTTP 400 de un token caducado. Creado el formulario HTML de restablecimiento. La lectura de `token` y el bloqueo del botón si el token falta o está vacío se comprobaron en una prueba aislada de JavaScript. Quedan conectar el formulario al endpoint, configurar el envío real y probar el enlace de principio a fin.
 - [ ] Permitir desactivar la cuenta de un usuario e invalidar sus sesiones activas; retirar también su acceso en Tailscale cuando corresponda.
 
 ### 5. Adaptar la interfaz
